@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
+use stdClass;
 
 /**
  * Lists the department's operators without joining the pivot table.
@@ -32,7 +33,7 @@ class OperatorsRelationManager extends RelationManager
 
     protected static ?string $title = null;
 
-    /** @var Collection<int|string, object>|null Pivot rows keyed by operator id, for this request. */
+    /** @var Collection<int|string, stdClass>|null Pivot rows keyed by operator id, for this request. */
     protected ?Collection $pivotRows = null;
 
     public static function getTitle($ownerRecord, string $pageClass): string
@@ -54,13 +55,13 @@ class OperatorsRelationManager extends RelationManager
             ->where('operator_type', (new ($this->operatorModel()))->getMorphClass());
     }
 
-    /** @return Collection<int|string, object> */
+    /** @return Collection<int|string, stdClass> */
     protected function pivotRows(): Collection
     {
         return $this->pivotRows ??= $this->pivotQuery()->get()->keyBy('operator_id');
     }
 
-    protected function pivotRow(Model $operator): ?object
+    protected function pivotRow(Model $operator): ?stdClass
     {
         return $this->pivotRows()->get($operator->getKey());
     }
