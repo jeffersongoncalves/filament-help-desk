@@ -184,6 +184,7 @@ class OperatorsRelationManager extends RelationManager
                     ->color('danger')
                     ->requiresConfirmation()
                     ->action(fn (EloquentCollection $records) => $this->updatePivot($records->modelKeys()))
+                    ->deselectRecordsAfterCompletion()
                     ->successNotificationTitle(__('filament-actions::detach.multiple.notifications.detached.title')),
             ]);
     }
