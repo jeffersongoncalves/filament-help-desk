@@ -9,7 +9,7 @@ use Closure;
 use Filament\Actions\CreateAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Field;
-use Filament\Forms\Components\Placeholder;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Panel;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
@@ -17,6 +17,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -130,9 +131,9 @@ class TicketResource extends Resource
             ->icon(Heroicon::OutlinedLightBulb)
             ->visible(fn (Get $get): bool => filled($get('title')))
             ->schema([
-                Placeholder::make('knowledge_base_suggestions')
+                TextEntry::make('knowledge_base_suggestions')
                     ->hiddenLabel()
-                    ->content(function (Get $get): HtmlString {
+                    ->state(function (Get $get): HtmlString {
                         /** @var KnowledgeBaseProvider $provider */
                         $provider = app(KnowledgeBaseProvider::class);
 
@@ -270,9 +271,9 @@ class TicketResource extends Resource
             ->schema(static::getTicketInfolistSchema(forApi: Driver::isApi()));
     }
 
-    public static function canEdit(Model $record): bool
+    public static function getEditAuthorizationResponse(Model $record): Response
     {
-        return false;
+        return Response::deny();
     }
 
     public static function canDelete(Model $record): bool

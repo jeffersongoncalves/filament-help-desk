@@ -142,7 +142,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.assign'))
                 ->icon(Heroicon::OutlinedUserPlus)
                 ->color('info')
-                ->form([
+                ->schema([
                     Select::make('assigned_to_id')
                         ->label(__('filament-help-desk::filament-help-desk.fields.assigned_to'))
                         ->options(fn (): array => $operatorModel::query()
@@ -179,7 +179,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.change_status'))
                 ->icon(Heroicon::OutlinedArrowPath)
                 ->color('warning')
-                ->form([
+                ->schema([
                     Select::make('status')
                         ->label(__('filament-help-desk::filament-help-desk.fields.status'))
                         ->options(
@@ -215,7 +215,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.change_priority'))
                 ->icon(Heroicon::OutlinedFlag)
                 ->color('info')
-                ->form([
+                ->schema([
                     Select::make('priority')
                         ->label(__('filament-help-desk::filament-help-desk.fields.priority'))
                         ->options(
