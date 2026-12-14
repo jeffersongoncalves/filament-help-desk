@@ -1,5 +1,6 @@
 <?php
 
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Support\Facades\DB;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource\Pages\ListTickets;
 use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\DepartmentFactory;
@@ -44,9 +45,7 @@ it('shows the claim action only on unassigned tickets', function () {
     ]);
 
     livewire(ListTickets::class)
-        ->set('activeTab', 'all')
-        ->assertTableActionVisible('claim', $unassigned)
-        ->assertTableActionHidden('claim', $assigned);
+        ->set('activeTab', 'all')->assertActionVisible(TestAction::make('claim')->table($unassigned))->assertActionHidden(TestAction::make('claim')->table($assigned));
 });
 
 it('claims a ticket for the current operator with one click', function () {
