@@ -86,7 +86,7 @@ class TicketResource extends Resource
                     BulkAction::make('change_status')
                         ->label(__('filament-help-desk::filament-help-desk.actions.change_status'))
                         ->icon(Heroicon::OutlinedArrowPath)
-                        ->form([
+                        ->schema([
                             Select::make('status')
                                 ->label(__('filament-help-desk::filament-help-desk.fields.status'))
                                 ->options(
@@ -116,7 +116,7 @@ class TicketResource extends Resource
                     BulkAction::make('change_priority')
                         ->label(__('filament-help-desk::filament-help-desk.actions.change_priority'))
                         ->icon(Heroicon::OutlinedFlag)
-                        ->form([
+                        ->schema([
                             Select::make('priority')
                                 ->label(__('filament-help-desk::filament-help-desk.fields.priority'))
                                 ->options(
@@ -146,7 +146,7 @@ class TicketResource extends Resource
                     BulkAction::make('assign')
                         ->label(__('filament-help-desk::filament-help-desk.actions.assign'))
                         ->icon(Heroicon::OutlinedUser)
-                        ->form([
+                        ->schema([
                             Select::make('assigned_to_id')
                                 ->label(__('filament-help-desk::filament-help-desk.fields.assigned_to'))
                                 ->options(function (): array {
