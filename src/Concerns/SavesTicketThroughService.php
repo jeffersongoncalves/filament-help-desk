@@ -32,32 +32,38 @@ trait SavesTicketThroughService
         $operatorId = $data['assigned_to_id'] ?? null;
         unset($data['assigned_to_id'], $data['assigned_to_type']);
 
+        // Resolved before anything is written: an operator deleted in the
+        // meantime must not leave the ticket half saved.
+        $operator = $operatorId === null
+            ? null
+            : config('help-desk.models.operator')::findOrFail($operatorId);
+
         try {
-            $ticketService->update($record, $data, $performer);
+            $record->getConnection()->transaction(function () use ($record, $data, $performer, $ticketService, $changesOperator, $operator): void {
+                $ticketService->update($record, $data, $performer);
+
+                if ($changesOperator) {
+                    $this->syncOperator($record, $operator, $ticketService, $performer);
+                }
+            });
         } catch (InvalidStatusTransitionException $exception) {
             throw ValidationException::withMessages([
                 $this->form->getStatePath().'.status' => $exception->getMessage(),
             ]);
         }
 
-        if ($changesOperator) {
-            $this->syncOperator($record, $operatorId, $ticketService, $performer);
-        }
-
         return $record;
     }
 
-    private function syncOperator(Ticket $ticket, int|string|null $operatorId, TicketService $ticketService, ?Model $performer): void
+    private function syncOperator(Ticket $ticket, ?Model $operator, TicketService $ticketService, ?Model $performer): void
     {
-        if ($operatorId === null) {
+        if ($operator === null) {
             if ($ticket->assigned_to_id !== null) {
                 $ticketService->unassign($ticket, $performer);
             }
 
             return;
         }
-
-        $operator = config('help-desk.models.operator')::findOrFail($operatorId);
 
         if ($ticket->assigned_to_type === $operator->getMorphClass() && (string) $ticket->assigned_to_id === (string) $operator->getKey()) {
             return;

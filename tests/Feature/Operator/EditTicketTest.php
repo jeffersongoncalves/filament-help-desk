@@ -107,3 +107,19 @@ it('assigns and unassigns an operator through the ticket service', function () {
         ->assigned_to_id->toBeNull()
         ->assigned_to_type->toBeNull();
 });
+
+it('saves nothing when the assignment fails', function () {
+    $ticket = ($this->ticket)();
+    $title = $ticket->title;
+
+    Event::listen(TicketAssigned::class, fn () => throw new RuntimeException('Assignment failed'));
+
+    expect(fn () => livewire(EditTicket::class, ['record' => $ticket->uuid])
+        ->fillForm(['title' => 'Changed title', 'assigned_to_id' => $this->operator->id])
+        ->call('save'))
+        ->toThrow(RuntimeException::class, 'Assignment failed');
+
+    expect($ticket->refresh())
+        ->title->toBe($title)
+        ->assigned_to_id->toBeNull();
+});
