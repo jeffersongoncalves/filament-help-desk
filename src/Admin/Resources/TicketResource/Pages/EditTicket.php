@@ -7,24 +7,13 @@ namespace JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pag
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\SavesTicketThroughService;
 
 class EditTicket extends EditRecord
 {
+    use SavesTicketThroughService;
+
     protected static string $resource = TicketResource::class;
-
-    protected function mutateFormDataBeforeSave(array $data): array
-    {
-        if (array_key_exists('assigned_to_id', $data)) {
-            if ($data['assigned_to_id'] !== null) {
-                $operatorModel = config('help-desk.models.operator');
-                $data['assigned_to_type'] = (new $operatorModel)->getMorphClass();
-            } else {
-                $data['assigned_to_type'] = null;
-            }
-        }
-
-        return $data;
-    }
 
     protected function getHeaderActions(): array
     {
