@@ -10,6 +10,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Schemas\Schema;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\SavesTicketThroughService;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 
@@ -19,6 +20,7 @@ use JeffersonGoncalves\HelpDesk\Models\Ticket;
 class EditTicket extends EditRecord
 {
     use HasTicketForm;
+    use SavesTicketThroughService;
 
     protected static string $resource = TicketResource::class;
 
@@ -41,20 +43,6 @@ class EditTicket extends EditRecord
             ->placeholder(__('filament-help-desk::filament-help-desk.placeholders.select_operator'));
 
         return $schema->columns(null)->schema($formSchema);
-    }
-
-    protected function mutateFormDataBeforeSave(array $data): array
-    {
-        if (array_key_exists('assigned_to_id', $data)) {
-            if ($data['assigned_to_id'] !== null) {
-                $operatorModel = config('help-desk.models.operator');
-                $data['assigned_to_type'] = (new $operatorModel)->getMorphClass();
-            } else {
-                $data['assigned_to_type'] = null;
-            }
-        }
-
-        return $data;
     }
 
     protected function afterSave(): void
