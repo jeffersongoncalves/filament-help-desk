@@ -6,11 +6,12 @@ namespace JeffersonGoncalves\FilamentHelpDesk\Concerns;
 
 use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use JeffersonGoncalves\HelpDesk\Facades\HelpDesk;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Models\TicketAttachment;
-use League\Flysystem\UnableToReadFile;
+use League\Flysystem\FilesystemException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -24,6 +25,9 @@ trait DownloadsTicketAttachments
 {
     abstract public function getTicket(): Ticket;
 
+    /**
+     * Downloads a file of this ticket, or notifies when it cannot be read.
+     */
     public function downloadAttachment(string $uuid): ?StreamedResponse
     {
         abort_unless(Str::isUuid($uuid), 404);
@@ -39,18 +43,21 @@ trait DownloadsTicketAttachments
 
         try {
             $contents = HelpDesk::attachments()->contents($attachment, $ticket->uuid);
-        } catch (UnableToReadFile $exception) {
+
+            // A disk that does not throw gives nothing back for a missing file.
+            // A file that is empty itself is still there.
+            $isMissing = $contents === ''
+                && ($attachment->file_size > 0 || Storage::disk($attachment->disk)->missing($attachment->file_path));
+        } catch (FilesystemException $exception) {
             report($exception);
 
-            $contents = '';
+            $this->notifyAttachmentUnavailable();
+
+            return null;
         }
 
-        // A disk that does not throw gives nothing back for a missing file.
-        if ($contents === '' && $attachment->file_size > 0) {
-            Notification::make()
-                ->title(__('filament-help-desk::filament-help-desk.notifications.attachment_unavailable'))
-                ->danger()
-                ->send();
+        if ($isMissing) {
+            $this->notifyAttachmentUnavailable();
 
             return null;
         }
@@ -63,5 +70,13 @@ trait DownloadsTicketAttachments
             str_replace(['/', '\\', '"'], '-', $attachment->file_name),
             ['Content-Type' => $attachment->mime_type ?: 'application/octet-stream'],
         );
+    }
+
+    private function notifyAttachmentUnavailable(): void
+    {
+        Notification::make()
+            ->title(__('filament-help-desk::filament-help-desk.notifications.attachment_unavailable'))
+            ->danger()
+            ->send();
     }
 }
