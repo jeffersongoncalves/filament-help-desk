@@ -41,15 +41,7 @@
         @if ($comment->attachments->isNotEmpty())
             <div class="fi-hd-comment-attachments">
                 @foreach ($comment->attachments as $attachment)
-                    <a
-                        href="{{ isset($attachmentUrl) ? $attachmentUrl($attachment) : $attachment->getUrl() }}"
-                        target="_blank"
-                        class="fi-hd-attachment-link"
-                    >
-                        <x-filament::icon icon="heroicon-o-paper-clip" class="fi-hd-attachment-icon" />
-                        {{ $attachment->file_name }}
-                        <span class="fi-hd-attachment-size">({{ $attachment->getFileSizeForHumans() }})</span>
-                    </a>
+                    @include('filament-help-desk::ticket.attachment', ['attachment' => $attachment])
                 @endforeach
             </div>
         @endif

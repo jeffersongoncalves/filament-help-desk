@@ -188,6 +188,7 @@ return [
         'my_assigned_tickets' => 'Menga biriktirilgan murojaatlar',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Faylni ochib boʻlmadi.',
         'ticket_created' => 'Murojaat muvaffaqiyatli yaratildi.',
         'ticket_updated' => 'Murojaat muvaffaqiyatli yangilandi.',
         'ticket_closed' => 'Murojaat yopildi.',

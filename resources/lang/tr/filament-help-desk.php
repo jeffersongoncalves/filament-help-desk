@@ -188,6 +188,7 @@ return [
         'my_assigned_tickets' => 'Bana atanan talepler',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Dosya açılamadı.',
         'ticket_created' => 'Talep başarıyla oluşturuldu.',
         'ticket_updated' => 'Talep başarıyla güncellendi.',
         'ticket_closed' => 'Talep kapatıldı.',

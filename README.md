@@ -235,7 +235,7 @@ Four things decide whether this works.
 
 **Every application needs its own morph alias** — section 3 above. Without it the requester keys collide and each application's users read the other's tickets.
 
-**Attachments need a shared disk.** `help-desk.ticket.attachment_disk` defaults to `local`, which leaves each upload on the disk of whichever application received it, so the central panel cannot serve a file a satellite stored. Point every application at the same S3-style disk.
+**Attachments need a shared disk.** `help-desk.ticket.attachment_disk` defaults to `local`, which leaves each upload on the disk of whichever application received it, so the central panel cannot serve a file a satellite stored. Point every application at the same S3-style disk. It can be a private one: the admin and operator panels hand out the files from the ticket page, to whoever may view the ticket.
 
 **`HELPDESK_SCOPE_TO_APP` belongs on the satellites only.** It scopes *every* `Ticket` query to that application's key, which is what keeps a satellite's User panel honest even before the morph alias is considered. Leave it off centrally, or the Admin and Operator panels see nothing.
 

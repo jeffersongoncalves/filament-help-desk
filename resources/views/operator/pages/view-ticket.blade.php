@@ -12,15 +12,7 @@
         >
             <div class="fi-hd-attachments-grid">
                 @foreach ($this->record->attachments()->whereNull('comment_id')->get() as $attachment)
-                    <a
-                        href="{{ $attachment->getUrl() }}"
-                        target="_blank"
-                        class="fi-hd-attachment-link"
-                    >
-                        <x-filament::icon icon="heroicon-o-paper-clip" class="fi-hd-attachment-icon" />
-                        {{ $attachment->file_name }}
-                        <span class="fi-hd-attachment-size">({{ $attachment->getFileSizeForHumans() }})</span>
-                    </a>
+                    @include('filament-help-desk::ticket.attachment', ['attachment' => $attachment, 'downloadAttachments' => true])
                 @endforeach
             </div>
         </x-filament::section>
@@ -37,6 +29,7 @@
                 @include('filament-help-desk::ticket.timeline', [
                     'comments' => $this->getComments(),
                     'showInternal' => true,
+                    'downloadAttachments' => true,
                 ])
             </x-filament::section>
 

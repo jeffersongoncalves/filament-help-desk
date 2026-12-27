@@ -188,6 +188,7 @@ return [
         'my_assigned_tickets' => 'Mijn toegewezen tickets',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Het bestand kon niet worden geopend.',
         'ticket_created' => 'Ticket succesvol aangemaakt.',
         'ticket_updated' => 'Ticket succesvol bijgewerkt.',
         'ticket_closed' => 'Ticket gesloten.',
