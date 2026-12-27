@@ -5,6 +5,19 @@ All notable changes to `filament-help-desk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.14.0 - 2026-12-27
+
+### Fixes
+
+- The ticket Edit page (admin and operator panels) now saves through `TicketService`: status transitions are validated, `closed_at` is kept in step and the ticket events fire (port of #211, #219).
+- Staff panels download attachments through the ticket page, so a private attachment disk works; the ticket policy is checked on every download (port of #216, #219).
+
+### Behaviour changes
+
+- Saving from the Edit page sends the same notifications as the View page actions.
+- Clicking a staff attachment downloads it instead of opening the disk URL.
+- Published views: merge the changes in `admin/pages/view-ticket`, `operator/pages/view-ticket` and `ticket/comment` (see README).
+
 ## 1.13.1 - 2026-12-07
 
 ### Fixed
@@ -47,9 +60,9 @@ PR #167
 ### What's Changed
 
 * ci: standardize tests workflow (1.x) by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/112
-* build(deps-dev): bump cssnano from 9.0.4 to 9.0.5 in the npm-deps group by @dependabot[bot] in https://github.com/jeffersongoncalves/filament-help-desk/pull/117
+* build(deps-dev): bump cssnano from 9.0.4 to 9.0.5 in the npm-deps group by @dependabot\[bot\] in https://github.com/jeffersongoncalves/filament-help-desk/pull/117
 * ci: auto-merge dependabot github-actions minor/patch by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/119
-* build(deps-dev): bump postcss-nesting from 14.0.1 to 14.0.2 in the npm-deps group by @dependabot[bot] in https://github.com/jeffersongoncalves/filament-help-desk/pull/124
+* build(deps-dev): bump postcss-nesting from 14.0.1 to 14.0.2 in the npm-deps group by @dependabot\[bot\] in https://github.com/jeffersongoncalves/filament-help-desk/pull/124
 * docs: document multi-company portals by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/127
 * fix: group ticket categories by parent by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/131
 * feat: show the company name instead of company_id by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/134
@@ -67,7 +80,7 @@ Thanks to @Elvin-Qulizade (Elvin Qulizada) for the i18n initiative behind these 
 ### What's Changed
 
 * ci: standardize tests workflow (1.x) by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/106
-* build(deps-dev): bump the npm-deps group with 7 updates by @dependabot[bot] in https://github.com/jeffersongoncalves/filament-help-desk/pull/104
+* build(deps-dev): bump the npm-deps group with 7 updates by @dependabot\[bot\] in https://github.com/jeffersongoncalves/filament-help-desk/pull/104
 * feat(i18n): add translations (1.x) by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/109
 
 **Full Changelog**: https://github.com/jeffersongoncalves/filament-help-desk/compare/1.8.0...1.9.0
