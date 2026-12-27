@@ -266,6 +266,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'notifications' => [
+        'attachment_unavailable' => 'Não foi possível abrir o arquivo.',
         'ticket_created' => 'Ticket criado com sucesso.',
         'ticket_updated' => 'Ticket atualizado com sucesso.',
         'ticket_closed' => 'Ticket fechado.',
