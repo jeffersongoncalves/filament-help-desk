@@ -134,7 +134,7 @@ class StaffAttachmentDownloadPolicy
         return true;
     }
 
-    public function view(mixed $user, Ticket $ticket): bool
+    public function view(): bool
     {
         return false;
     }
