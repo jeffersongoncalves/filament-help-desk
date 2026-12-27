@@ -17,6 +17,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\DownloadsTicketAttachments;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
@@ -30,6 +31,7 @@ use Symfony\Component\Mime\MimeTypes;
  */
 class ViewTicket extends ViewRecord
 {
+    use DownloadsTicketAttachments;
     use InteractsWithTicketComments;
 
     /**

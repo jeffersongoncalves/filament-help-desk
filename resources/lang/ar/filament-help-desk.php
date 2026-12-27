@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'التذاكر المُسندة إليّ',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'تعذر فتح الملف.',
         'ticket_created' => 'تم إنشاء التذكرة بنجاح.',
         'ticket_updated' => 'تم تحديث التذكرة بنجاح.',
         'ticket_closed' => 'تم إغلاق التذكرة.',
