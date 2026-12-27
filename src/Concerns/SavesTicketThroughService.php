@@ -21,7 +21,8 @@ trait SavesTicketThroughService
 {
     /**
      * Saves the submitted fields and operator in one write, then fires
-     * TicketAssigned when the ticket got another operator.
+     * TicketAssigned when the ticket got another operator. When either step
+     * fails, nothing stays saved.
      *
      * @param  Ticket  $record
      * @param  array<string, mixed>  $data
@@ -49,18 +50,22 @@ trait SavesTicketThroughService
 
         try {
             // The operator is part of the same write as the other fields. The
-            // service fires its events after that write, so a failed assignment
-            // can no longer follow a status event that is already out.
-            $ticketService->update($record, $data, $performer);
+            // service fires its events after that write, so an assignment that
+            // cannot be saved never follows a status event that is already out.
+            // The transaction is for what comes after it: a TicketAssigned
+            // listener that throws takes the saved fields back with it.
+            $record->getConnection()->transaction(function () use ($ticketService, $record, $data, $performer, $newOperator): void {
+                $ticketService->update($record, $data, $performer);
+
+                if ($newOperator !== null) {
+                    // Nothing is left to write here, this fires TicketAssigned.
+                    $ticketService->assign($record, $newOperator, $performer);
+                }
+            });
         } catch (InvalidStatusTransitionException $exception) {
             throw ValidationException::withMessages([
                 $this->form->getStatePath().'.status' => $exception->getMessage(),
             ]);
-        }
-
-        if ($newOperator !== null) {
-            // Nothing is left to write here, this fires TicketAssigned.
-            $ticketService->assign($record, $newOperator, $performer);
         }
 
         return $record;
