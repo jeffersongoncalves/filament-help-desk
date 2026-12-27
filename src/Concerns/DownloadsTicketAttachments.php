@@ -30,16 +30,22 @@ trait DownloadsTicketAttachments
      */
     public function downloadAttachment(string $uuid): ?StreamedResponse
     {
+        // The policy is asked on mount only: ask again, access may have been
+        // withdrawn while the page was open.
+        $this->authorizeAccess();
+
         abort_unless(Str::isUuid($uuid), 404);
 
         $ticket = $this->getTicket();
 
-        /** @var TicketAttachment $attachment */
+        /** @var TicketAttachment|null $attachment */
         $attachment = $ticket->attachments()
             ->where('uuid', $uuid)
             // The files of a removed comment are not on the page either.
             ->where(fn (Builder $query) => $query->whereNull('comment_id')->orWhereHas('comment'))
-            ->firstOrFail();
+            ->first();
+
+        abort_if($attachment === null, 404);
 
         try {
             $contents = HelpDesk::attachments()->contents($attachment, $ticket->uuid);
