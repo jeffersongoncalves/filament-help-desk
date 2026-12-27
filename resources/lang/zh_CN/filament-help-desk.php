@@ -188,6 +188,7 @@ return [
         'my_assigned_tickets' => '分配给我的工单',
     ],
     'notifications' => [
+        'attachment_unavailable' => '无法打开文件。',
         'ticket_created' => '工单创建成功。',
         'ticket_updated' => '工单更新成功。',
         'ticket_closed' => '工单已关闭。',

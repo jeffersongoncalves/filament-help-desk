@@ -188,6 +188,7 @@ return [
         'my_assigned_tickets' => 'Mes tickets assignés',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Le fichier n\'a pas pu être ouvert.',
         'ticket_created' => 'Ticket créé avec succès.',
         'ticket_updated' => 'Ticket mis à jour avec succès.',
         'ticket_closed' => 'Ticket fermé.',
