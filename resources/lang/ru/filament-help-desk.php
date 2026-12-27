@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'Назначенные мне заявки',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Не удалось открыть файл.',
         'ticket_created' => 'Заявка успешно создана.',
         'ticket_updated' => 'Заявка успешно обновлена.',
         'ticket_closed' => 'Заявка закрыта.',

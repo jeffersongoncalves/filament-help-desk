@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'Os meus pedidos atribuídos',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Não foi possível abrir o ficheiro.',
         'ticket_created' => 'Pedido criado com sucesso.',
         'ticket_updated' => 'Pedido atualizado com sucesso.',
         'ticket_closed' => 'Pedido fechado.',

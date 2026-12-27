@@ -43,6 +43,8 @@ php artisan vendor:publish --tag="filament-help-desk-config"
 php artisan vendor:publish --tag="filament-help-desk-views"
 ```
 
+> **Upgrading with published views:** the admin and operator panels now download attachments through the ticket page. Views you published before that keep their direct links to the storage disk, which a private disk refuses with a 403. Before you rely on a private disk, merge the changes in these views into your copies under `resources/views/vendor/filament-help-desk`: `admin/pages/view-ticket.blade.php`, `operator/pages/view-ticket.blade.php` and `ticket/comment.blade.php`. They include the new partial `ticket/attachment.blade.php`; without a copy of your own, the one in the package is used.
+
 ### Publish translations (optional)
 
 ```bash
@@ -221,7 +223,7 @@ Four things decide whether this works.
 
 **Every application needs its own morph alias** — section 3 above. Without it the requester keys collide and each application's users read the other's tickets.
 
-**Attachments need a shared disk.** `help-desk.ticket.attachment_disk` defaults to `local`, which leaves each upload on the disk of whichever application received it, so the central panel cannot serve a file a satellite stored. Point every application at the same S3-style disk.
+**Attachments need a shared disk.** `help-desk.ticket.attachment_disk` defaults to `local`, which leaves each upload on the disk of whichever application received it, so the central panel cannot serve a file a satellite stored. Point every application at the same S3-style disk. It can be a private one: the admin and operator panels hand out the files from the ticket page, to whoever may view the ticket. If you published the views earlier, update them first: see [Publish views](#publish-views-optional).
 
 **`HELPDESK_SCOPE_TO_APP` belongs on the satellites only.** It scopes *every* `Ticket` query to that application's key, which is what keeps a satellite's User panel honest even before the morph alias is considered. Leave it off centrally, or the Admin and Operator panels see nothing.
 
