@@ -84,18 +84,37 @@ it('gives staff every file on the page of a ticket, and no other', function (str
     'operator' => ['operator', OperatorViewTicket::class],
 ]);
 
-it('says so when the file is gone, on a disk that throws too', function (bool $throws) {
+it('says so when the file is gone, on a disk that throws too', function (bool $throws, int $size) {
     filament()->setCurrentPanel(filament()->getPanel('admin'));
     Storage::fake('local', ['throw' => $throws]);
 
     $file = ($this->attach)($this->ticket, 'ticket.pdf');
+    $file->update(['file_size' => $size]);
     Storage::disk('local')->delete($file->file_path);
 
     livewire(AdminViewTicket::class, ['record' => $this->ticket->uuid])
         ->call('downloadAttachment', $file->uuid)
         ->assertNoFileDownloaded()
         ->assertNotified(__('filament-help-desk::filament-help-desk.notifications.attachment_unavailable'));
-})->with([false, true]);
+})->with([
+    'a disk that does not throw' => false,
+    'a disk that throws' => true,
+])->with([
+    'with a recorded size' => 20,
+    'recorded as empty' => 0,
+]);
+
+it('still downloads a file that is empty itself', function () {
+    filament()->setCurrentPanel(filament()->getPanel('admin'));
+
+    $file = ($this->attach)($this->ticket, 'empty.txt');
+    $file->update(['file_size' => 0]);
+    Storage::disk('local')->put($file->file_path, '');
+
+    livewire(AdminViewTicket::class, ['record' => $this->ticket->uuid])
+        ->call('downloadAttachment', $file->uuid)
+        ->assertFileDownloaded('empty.txt', '');
+});
 
 it('downloads a file whose name a header does not take', function () {
     filament()->setCurrentPanel(filament()->getPanel('admin'));
