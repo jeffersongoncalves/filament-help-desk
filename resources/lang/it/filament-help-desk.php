@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'Ticket assegnati a me',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Impossibile aprire il file.',
         'ticket_created' => 'Ticket creato correttamente.',
         'ticket_updated' => 'Ticket aggiornato correttamente.',
         'ticket_closed' => 'Ticket chiuso.',

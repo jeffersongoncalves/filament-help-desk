@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'Mənə təyin edilmiş biletlər',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Fayl açıla bilmədi.',
         'ticket_created' => 'Bilet uğurla yaradıldı.',
         'ticket_updated' => 'Bilet uğurla yeniləndi.',
         'ticket_closed' => 'Bilet bağlandı.',

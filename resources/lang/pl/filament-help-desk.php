@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'Moje przypisane zgłoszenia',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Nie udało się otworzyć pliku.',
         'ticket_created' => 'Zgłoszenie zostało utworzone.',
         'ticket_updated' => 'Zgłoszenie zostało zaktualizowane.',
         'ticket_closed' => 'Zgłoszenie zamknięte.',
