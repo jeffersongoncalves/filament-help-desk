@@ -5,6 +5,20 @@ All notable changes to `filament-help-desk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.12.0 - 2026-12-28
+
+### Fixes
+
+- The ticket Edit page (admin and operator panels) now saves through `TicketService`: disallowed status transitions are rejected on the status field, `closed_at` is kept in step, and `TicketStatusChanged`, `TicketClosed` and `TicketAssigned` fire, so notifications, history and SLA pause tracking run (#211, thanks @rcoenen).
+- Staff panels download attachments through the ticket page, so a private attachment disk works; a missing file shows a notification (#216, thanks @rcoenen).
+
+### Behaviour changes
+
+- Saving from the Edit page sends the same notifications as the View page actions.
+- Clicking a staff attachment downloads it instead of opening the disk URL.
+- Minimum `filament/filament` is now `^5.10`.
+- Published views: merge the changes in `admin/pages/view-ticket`, `operator/pages/view-ticket` and `ticket/comment` (see README).
+
 ## 3.11.1 - 2026-12-07
 
 ### Fixed
@@ -48,9 +62,9 @@ PR #165
 
 * ci: standardize tests workflow (3.x) by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/114
 * test: assert 404 on Livewire pages across Livewire 4.4.5 and 4.4.6+ (3.x) by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/115
-* build(deps-dev): bump cssnano from 9.0.4 to 9.0.5 in the npm-deps group by @dependabot[bot] in https://github.com/jeffersongoncalves/filament-help-desk/pull/116
+* build(deps-dev): bump cssnano from 9.0.4 to 9.0.5 in the npm-deps group by @dependabot\[bot\] in https://github.com/jeffersongoncalves/filament-help-desk/pull/116
 * ci: auto-merge dependabot github-actions minor/patch by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/121
-* build(deps-dev): bump postcss-nesting from 14.0.1 to 14.0.2 in the npm-deps group by @dependabot[bot] in https://github.com/jeffersongoncalves/filament-help-desk/pull/123
+* build(deps-dev): bump postcss-nesting from 14.0.1 to 14.0.2 in the npm-deps group by @dependabot\[bot\] in https://github.com/jeffersongoncalves/filament-help-desk/pull/123
 * docs: document multi-company portals by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/125
 * fix: group ticket categories by parent by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/129
 * feat: show the company name instead of company_id by @jeffersongoncalves in https://github.com/jeffersongoncalves/filament-help-desk/pull/132
