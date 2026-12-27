@@ -188,6 +188,7 @@ return [
         'my_assigned_tickets' => 'تیکت‌های واگذارشده به من',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'فایل باز نشد.',
         'ticket_created' => 'تیکت با موفقیت ایجاد شد.',
         'ticket_updated' => 'تیکت با موفقیت به‌روزرسانی شد.',
         'ticket_closed' => 'تیکت بسته شد.',
