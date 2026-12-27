@@ -141,3 +141,25 @@ it('saves nothing and fires no event when the assignment fails', function () {
         ->closed_at->toBeNull()
         ->assigned_to_id->toBeNull();
 });
+
+it('saves nothing when a listener of the assignment fails', function () {
+    $ticket = ($this->ticket)();
+    $title = $ticket->title;
+
+    Event::listen(TicketAssigned::class, fn () => throw new RuntimeException('Listener failed'));
+
+    expect(fn () => livewire(EditTicket::class, ['record' => $ticket->uuid])
+        ->fillForm([
+            'title' => 'Changed title',
+            'status' => TicketStatus::Closed->value,
+            'assigned_to_id' => $this->operator->id,
+        ])
+        ->call('save'))
+        ->toThrow(RuntimeException::class, 'Listener failed');
+
+    expect($ticket->refresh())
+        ->title->toBe($title)
+        ->status->toBe(TicketStatus::Open)
+        ->closed_at->toBeNull()
+        ->assigned_to_id->toBeNull();
+});
