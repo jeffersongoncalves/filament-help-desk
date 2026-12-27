@@ -10,6 +10,8 @@ use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
 use JeffersonGoncalves\HelpDesk\Events\TicketAssigned;
 use JeffersonGoncalves\HelpDesk\Events\TicketClosed;
 use JeffersonGoncalves\HelpDesk\Events\TicketStatusChanged;
+use JeffersonGoncalves\HelpDesk\Events\TicketUpdated;
+use JeffersonGoncalves\HelpDesk\Models\Ticket;
 
 use function Pest\Livewire\livewire;
 
@@ -108,18 +110,34 @@ it('assigns and unassigns an operator through the ticket service', function () {
         ->assigned_to_type->toBeNull();
 });
 
-it('saves nothing when the assignment fails', function () {
+it('saves nothing and fires no event when the assignment fails', function () {
     $ticket = ($this->ticket)();
     $title = $ticket->title;
+    $fired = [];
 
-    Event::listen(TicketAssigned::class, fn () => throw new RuntimeException('Assignment failed'));
+    foreach ([TicketStatusChanged::class, TicketClosed::class, TicketUpdated::class, TicketAssigned::class] as $event) {
+        Event::listen($event, function () use (&$fired, $event): void {
+            $fired[] = $event;
+        });
+    }
+
+    Ticket::updating(fn (Ticket $saving) => $saving->isDirty('assigned_to_id')
+        ? throw new RuntimeException('Assignment failed')
+        : null);
 
     expect(fn () => livewire(EditTicket::class, ['record' => $ticket->uuid])
-        ->fillForm(['title' => 'Changed title', 'assigned_to_id' => $this->operator->id])
+        ->fillForm([
+            'title' => 'Changed title',
+            'status' => TicketStatus::Closed->value,
+            'assigned_to_id' => $this->operator->id,
+        ])
         ->call('save'))
         ->toThrow(RuntimeException::class, 'Assignment failed');
 
-    expect($ticket->refresh())
+    expect($fired)->toBe([])
+        ->and($ticket->refresh())
         ->title->toBe($title)
+        ->status->toBe(TicketStatus::Open)
+        ->closed_at->toBeNull()
         ->assigned_to_id->toBeNull();
 });
