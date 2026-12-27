@@ -170,6 +170,7 @@ return [
         'my_assigned_tickets' => 'मुझे सौंपे गए टिकट',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'फ़ाइल खोली नहीं जा सकी।',
         'ticket_created' => 'टिकट सफलतापूर्वक बनाया गया।',
         'ticket_updated' => 'टिकट सफलतापूर्वक अपडेट किया गया।',
         'ticket_closed' => 'टिकट बंद किया गया।',
