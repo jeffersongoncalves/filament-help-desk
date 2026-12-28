@@ -359,7 +359,7 @@ To disable all widgets for a panel, set it to an empty array:
 
 ### Disabling Resources
 
-You can disable any resource by removing or commenting out its key in the config file. The navigation item will automatically be hidden for any resource whose config key is not present.
+You can disable any resource by removing or commenting out its key in the config file. A resource whose config key is not present, or is `null`, is not registered: its navigation item, pages and routes are gone.
 
 For example, to disable the email channel resource in the admin panel:
 

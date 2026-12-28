@@ -19,9 +19,9 @@ class FilamentHelpDeskUserPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        $panel->resources([
+        $panel->resources(array_filter([
             config('filament-help-desk.user.resource', TicketResource::class),
-        ]);
+        ]));
 
         $panel->widgets(config('filament-help-desk.user.widgets', []));
 
