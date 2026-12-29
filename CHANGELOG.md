@@ -5,6 +5,21 @@ All notable changes to `filament-help-desk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.13.0 - 2026-12-28
+
+### Fixes
+
+- A resource disabled in the config is no longer registered: a missing or `null` key in `admin.resources` removes its pages and routes, not only its menu item (#220, thanks @rcoenen).
+- Setting `user.resource` or `operator.resource` to `null` disables that resource instead of throwing a `TypeError`. The assigned tickets widget then shows no ticket link (#220, thanks @rcoenen).
+
+### Dependencies
+
+- Minimum `jeffersongoncalves/laravel-help-desk` is now `^1.16.2`, which fixes the Resend inbound webhook and the new comment notification when the comment's author is not available (#224).
+
+### Behaviour changes
+
+- A published config that misses one of the `admin.resources` keys used to keep that resource's pages without a menu item. They are now gone. To get them back, add the key.
+
 ## 3.12.0 - 2026-12-28
 
 ### Fixes
