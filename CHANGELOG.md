@@ -5,6 +5,17 @@ All notable changes to `filament-help-desk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.14.0 - 2026-12-30
+
+### Features
+
+- Deleted tickets can be restored from the admin ticket list, one at a time or in bulk, with the deleted records filter (#225, thanks @rcoenen).
+
+### Behaviour changes
+
+- Whoever can open the admin ticket list can now restore tickets. To prevent it, return false from `restore` and `restoreAny` in your ticket policy.
+- A panel with strict authorization needs both methods on its ticket policy, otherwise the ticket list throws once the deleted records filter is used.
+
 ## 3.13.0 - 2026-12-28
 
 ### Fixes
