@@ -163,6 +163,7 @@ class AdminPanelProvider extends PanelProvider
 - Canned response CRUD
 - Email channel configuration
 - Full ticket management (all tickets, all statuses)
+- Restoring deleted tickets, from the ticket list with the deleted records filter
 - Stats overview and priority distribution widgets
 
 > **Tip:** You can combine plugins in a single panel. For example, register both `FilamentHelpDeskAdminPlugin` and `FilamentHelpDeskOperatorPlugin` in your admin panel.
