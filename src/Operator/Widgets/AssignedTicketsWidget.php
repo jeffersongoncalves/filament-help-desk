@@ -80,6 +80,8 @@ class AssignedTicketsWidget extends BaseWidget
                 Action::make('view')
                     ->label(__('filament-help-desk::filament-help-desk.actions.view_ticket'))
                     ->icon(Heroicon::OutlinedEye)
+                    // The page is not there when the resource is disabled.
+                    ->visible(fn (): bool => filled(config('filament-help-desk.operator.resource', TicketResource::class)))
                     ->url(fn (Ticket $record): string => TicketResource::getUrl('view', ['record' => $record])),
             ])
             ->paginated(false)
