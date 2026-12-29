@@ -22,9 +22,9 @@ class FilamentHelpDeskOperatorPlugin implements Plugin
             throw UnsupportedDriverException::operatorPanel('Operator');
         }
 
-        $panel->resources([
+        $panel->resources(array_filter([
             config('filament-help-desk.operator.resource', TicketResource::class),
-        ]);
+        ]));
 
         $panel->widgets(config('filament-help-desk.operator.widgets', []));
     }
