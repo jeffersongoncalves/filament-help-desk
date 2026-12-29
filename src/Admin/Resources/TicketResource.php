@@ -14,6 +14,8 @@ use Filament\Tables\Actions\BulkActionGroup;
 use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Tables\Actions\EditAction;
+use Filament\Tables\Actions\RestoreAction;
+use Filament\Tables\Actions\RestoreBulkAction;
 use Filament\Tables\Actions\ViewAction;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
@@ -79,6 +81,7 @@ class TicketResource extends Resource
                 EditAction::make(),
                 DeleteAction::make()
                     ->requiresConfirmation(),
+                RestoreAction::make(),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
@@ -178,6 +181,7 @@ class TicketResource extends Resource
                         ->deselectRecordsAfterCompletion(),
 
                     DeleteBulkAction::make(),
+                    RestoreBulkAction::make(),
                 ]),
             ]);
     }
